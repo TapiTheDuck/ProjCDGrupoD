@@ -150,7 +150,52 @@ python -m src.avaliacao.comparacao                 # comparação, tabelas e fig
 ```
 
 ## 6. Projeção para 2030 e comparação com a NDC
-*(etapa 4)*
+
+Código: `src/projecao/projecao_2030.py` e `src/projecao/ndc.py`.
+
+### Projeção
+Em cada série, o **cenário central** é o experimento escolhido pela validação cruzada (cópia 1 do plano). Para mostrar a incerteza sobre qual trecho do passado representa o futuro, cada um dos três cenários (A, B e C) também é projetado, na sua melhor configuração pela validação cruzada, e a **faixa entre cenários** vai do menor ao maior deles. Todos os modelos são reajustados com 1970–2024 antes de projetar 2025–2030.
+
+| Série | Central | 2024 (Mt) | 2030 central (Mt) | Faixa entre cenários (Mt) |
+|---|---|---|---|---|
+| CO₂ fóssil | B (RL-10) | 491,5 | 482,4 | 481,0 a 577,6 |
+| CO₂ de biomassa | B (RL-15) | 1.003,1 | 1.206,3 | 908,0 a 1.206,3 |
+| CH₄ (CO₂e) | A (RL-24) | 619,0 | 679,9 | 608,0 a 679,9 |
+| N₂O (CO₂e) | B (RL-39) | 169,1 | 188,9 | 162,3 a 188,9 |
+
+A projeção é **condicional**: mostra o que acontece se a tendência escolhida continuar, e não considera mudanças de política, economia ou clima. No gráfico anual, o salto entre 2024 e 2025 nos cenários A e C aparece porque esses cenários seguem a reta (ou a média) ajustada, e não o último valor observado.
+
+Os coeficientes do modelo central (β₀, β₁ e os efeitos de mês) ficam em `projecao_coeficientes_central.csv`.
+
+### NDC
+A NDC brasileira prevê 1,20 GtCO₂e líquidos em 2030 (−53,1% sobre 2005), incluindo uso da terra e remoções. Nosso escopo é parcial (CO₂ fóssil, CH₄ e N₂O, sem uso da terra nem gases fluorados), então **a comparação é só de ordem de grandeza** e não verifica o cumprimento da meta. A tabela `ndc_comparacao.csv` mostra 2005, 2024 e 2030 (central e faixa) e uma referência proporcional de −53,1% sobre 2005. O escopo parcial sai de 994 Mt em 2005 para 1.280 Mt em 2024 e 1.351 Mt em 2030 no cenário central. *(O gráfico da NDC usado na apresentação ficou em aberto.)*
 
 ## 7. Vigilância setorial
-*(etapa 4)*
+
+Código: `src/vigilancia/setores.py` e `src/vigilancia/retrospectivo.py`.
+
+### Ideia
+Os grandes emissores (gado, transporte, fertilizantes) já são conhecidos. A pergunta útil para o planejamento é **quais setores estão crescendo mais rápido**. Para isso, o mesmo modelo de regressão é aplicado a cada um dos 35 setores IPCC do escopo da NDC.
+
+### Modelo
+Cenário B: tendência + mês, ajustada nos últimos 10 anos, sem interação. Como a regressão é aditiva, a soma das projeções setoriais é igual à do cenário B aplicado às séries agregadas (1.328 Mt em 2030). A sensibilidade é medida repetindo a projeção com janelas de 5 e 15 anos.
+
+### Classificação
+- **Relevante**: emitiu pelo menos 1 Mt em 2024.
+- **Limiar de alerta**: crescer pelo menos o **dobro do conjunto** até 2030 (2 × 3,8% ≈ 7,6%) e pelo menos 1 Mt.
+- **Em ascensão (vigiar)**: passa do limiar e não está entre os 3 maiores emissores. **Grande e crescendo**: passa do limiar e está entre os 3 maiores.
+- **Robusto à janela**: continua acima do limiar com as janelas de 5, 10 e 15 anos.
+
+Em ascensão: calagem (+34%), ureia (+29%), N₂O indireto de solos (+17%), esgoto (+14%), aterros (+12%), cimento e queima de biomassa (estes dois não robustos à janela). Grandes e crescendo: fertilizantes (+13%) e gado (+8%, perto do limiar e não robusto).
+
+### Teste retrospectivo
+Para saber se o alerta é confiável, o modelo foi ajustado só com dados até 2018 e comparado com o que aconteceu até 2024. Dos 6 setores que mais cresceram, ele apontou 5 (gado, transporte rodoviário, fertilizantes, aterros e esgoto). O alarme falso foi a geração de eletricidade, porque os dados até 2018 incluíam a alta das termelétricas na crise hídrica de 2014–2015; o setor que ele não apontou foi a produção de cimento. A direção (alta ou queda) foi correta em 78% dos setores. Por isso a proposta é um serviço de **vigilância contínua**, que reajusta o modelo a cada nova base de dados.
+
+### Como gerar
+```bash
+python -m src.projecao.projecao_2030
+python -m src.projecao.ndc
+python -m src.vigilancia.setores
+python -m src.vigilancia.retrospectivo
+```
+Figuras em `docs/figuras/`: `series_mensais_1970_2024.png`, `projecao_mensal_2030.png`, `projecao_anual.png`, `vigilancia_0_pizza_grupos.png` a `vigilancia_4_teste_retrospectivo.png`.

@@ -18,6 +18,8 @@ Projeto de Ciência de Dados do **Grupo D (AtmosLab)**. Prevê as emissões bras
 │   ├── variaveis.py     variáveis explicativas (tempo, mês, interação, origem)
 │   ├── modelos/         regressão linear, árvore de regressão e XGBoost
 │   ├── avaliacao/       métricas, validação cruzada, comparação e estatística
+│   ├── projecao/        projeção 2030 e comparação com a NDC
+│   ├── vigilancia/      vigilância setorial e teste retrospectivo
 │   ├── graficos/        figuras salvas em docs/figuras
 │   └── experimentacao/  exploração inicial e plano de experimentação
 ├── resultados/
@@ -37,6 +39,10 @@ python -m src.experimentacao.especificacoes_iniciais  # 32 especificações inic
 python -m src.experimentacao.gerar_plano              # plano da regressão linear, 124 experimentos (cerca de 1 min)
 python -m src.experimentacao.gerar_plano_arvores      # plano da árvore e do XGBoost, 880 experimentos (cerca de 3 min)
 python -m src.avaliacao.comparacao                    # comparação entre algoritmos, tabelas e figuras
+python -m src.projecao.projecao_2030                  # projeção 2025–2030 por cenário
+python -m src.projecao.ndc                            # tabela de comparação com a NDC
+python -m src.vigilancia.setores                      # vigilância dos 35 setores
+python -m src.vigilancia.retrospectivo                # teste retrospectivo da vigilância
 ```
 
 Os comandos são executados a partir da raiz do repositório.
