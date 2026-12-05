@@ -1,0 +1,9 @@
+Série,Comparação,Mediana erro RL (%),Mediana erro outro (%),"Diferença mediana (RL − outro, p.p.)",Meses em que a RL erra menos,p-valor,p-valor (Holm),Conclusão (5%)
+CO₂ fóssil,Regressão Linear × Árvore de Regressão,20.67595037962932,4.398998885871567,16.271660751263173,8,3.051428182706695e-12,1.5257140913533474e-11,Outro algoritmo melhor
+CO₂ fóssil,Regressão Linear × XGBoost,20.67595037962932,4.383488357064989,17.30076719310956,7,1.2084292659945716e-12,9.667434127956573e-12,Outro algoritmo melhor
+CO₂ de biomassa,Regressão Linear × Árvore de Regressão,7.322040075298815,9.492456467413131,-1.1155104430560812,53,8.168263606729995e-05,8.168263606729995e-05,Regressão Linear melhor
+CO₂ de biomassa,Regressão Linear × XGBoost,7.322040075298815,9.483919222623516,-2.3290430182443957,55,1.7428410477911243e-06,6.971364191164497e-06,Regressão Linear melhor
+CH₄ (em CO₂e),Regressão Linear × Árvore de Regressão,2.655433097407024,6.523934399310382,-3.701120027464436,48,7.143922739266711e-06,2.1431768217800132e-05,Regressão Linear melhor
+CH₄ (em CO₂e),Regressão Linear × XGBoost,2.655433097407024,5.93487130801645,-3.2156765714382822,48,2.4430936211038694e-05,4.886187242207739e-05,Regressão Linear melhor
+N₂O (em CO₂e),Regressão Linear × Árvore de Regressão,4.5722062123990135,10.554863180844492,-5.874355178125885,63,1.7397304126066287e-12,1.2178112888246401e-11,Regressão Linear melhor
+N₂O (em CO₂e),Regressão Linear × XGBoost,4.5722062123990135,10.77610954635727,-6.000633721095522,63,1.8858331460684308e-12,1.2178112888246401e-11,Regressão Linear melhor

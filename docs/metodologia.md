@@ -95,10 +95,59 @@ python -m src.experimentacao.gerar_plano               # 124 experimentos (cerca
 Saídas: `resultados/plano_experimentacao/Plano_Experimentacao_Regressao_Linear.xlsx` (com legenda) e as tabelas `plano_rl_*.csv` e `rl_*.csv` em `resultados/tabelas/`.
 
 ## 4. Árvore de regressão e XGBoost
-*(etapa 3)*
 
-## 5. Comparação entre algoritmos
-*(etapa 3)*
+Código: `src/modelos/arvore_regressao.py`, `src/modelos/xgboost_modelo.py`, `src/modelos/selecao.py` e `src/experimentacao/gerar_plano_arvores.py`.
+
+### Por que testar outros algoritmos
+A regressão linear supõe que a emissão muda em linha reta e que o efeito de cada mês é fixo. Algoritmos baseados em árvores não fazem essa suposição: dividem os dados em faixas de t e de mês e preveem a média de cada faixa. Isso permite capturar mudanças bruscas, como a queda do CO₂ fóssil depois de 2014.
+
+### Protocolo
+O mesmo da regressão linear, para que a comparação seja justa:
+- **Variáveis candidatas**: t + 11 dummies de mês (12 variáveis).
+- **Seleção de variáveis**: nenhuma, SelectKBest (f_regression) ou RFE, com k = 6 ou 9, dentro do `Pipeline`. No RFE, quem ranqueia as variáveis é uma árvore de profundidade 5 (na árvore) ou um XGBoost de 50 árvores (no XGBoost).
+- **Validação**: os mesmos 3 folds, o mesmo teste 2019–2024 e a mesma projeção para 2030. O escolhido de cada série é o de menor MAPE_CV.
+
+### Hiperparâmetros
+| Algoritmo | Hiperparâmetro | Valores | O que controla |
+|---|---|---|---|
+| Árvore | max_depth | 3, 5, 7, 10 | número de divisões em sequência (complexidade) |
+| | min_samples_split | 2, 10 | mínimo de meses para dividir um nó |
+| | min_samples_leaf | 2, 5 | mínimo de meses em cada folha |
+| | ccp_alpha | 0, 0,01 | poda por custo-complexidade |
+| XGBoost | n_estimators | 100, 200, 300 | número de árvores somadas |
+| | max_depth | 3, 5 | profundidade de cada árvore |
+| | learning_rate | 0,05, 0,1 | peso de cada nova árvore |
+
+No XGBoost ficam fixos `subsample = 0,8`, `colsample_bytree = 0,8` e `reg_lambda = 1`, que reduzem o sobreajuste. São 32 × 5 × 4 = 640 experimentos de árvore e 12 × 5 × 4 = 240 de XGBoost.
+
+### Limitação principal: árvores não extrapolam
+Uma árvore só consegue prever valores que já viu no treino: para qualquer t depois de 2024, ela cai na mesma folha de dezembro de 2024. Por isso a projeção das árvores é, na prática, **uma repetição do último patamar**. O código confirma isso (`comparacao_extrapolacao.csv`): empurrar t dez anos para frente não muda nada na previsão de 2030.
+
+## 5. Comparação entre algoritmos (`src/avaliacao/comparacao.py`)
+
+Para cada série, a comparação reajusta o escolhido pela validação cruzada de cada algoritmo e calcula, nas mesmas divisões: o MAPE dos folds, o MAPE de treino, o MAE, o RMSE, o MAPE e o R² do teste, e a projeção para 2030.
+
+### Intervalo de confiança do MAPE
+O MAPE do teste é a média de 72 erros mensais, mas meses vizinhos não são independentes. Por isso o intervalo de 95% é calculado por **bootstrap de blocos móveis**: sorteiam-se blocos de 12 meses seguidos (preservando a sazonalidade e a dependência), recalcula-se o MAPE 2.000 vezes e tomam-se os percentis 2,5% e 97,5% (`src/avaliacao/estatistica.py`).
+
+### Teste de hipóteses
+Para cada série, a regressão linear é comparada à árvore e ao XGBoost com o **teste de Wilcoxon pareado** sobre os 72 erros percentuais absolutos do teste. H₀: os dois modelos têm a mesma mediana de erro. Como são 8 testes ao mesmo tempo, os p-valores são corrigidos por **Holm**. Como os erros mensais são correlacionados, os p-valores são aproximados; o intervalo por blocos complementa a análise. *(Os testes HAC/Newey-West usados na apresentação serão incluídos depois.)*
+
+### Resultado
+- **CH₄, N₂O e CO₂ de biomassa**: a regressão linear tem o menor erro na validação e no teste, com diferença significativa no Wilcoxon.
+- **CO₂ fóssil**: a regressão linear vence na validação (6,0% contra 7–8%), mas é a pior no teste (19,7% contra cerca de 5%). Isso não significa que as árvores preveem melhor: como não extrapolam, elas repetem o patamar de 2018, e esse patamar foi justamente o que aconteceu em 2019–2024, quando as emissões pararam de crescer.
+- **Importância das variáveis**: na árvore, t responde por 89% a 100% da importância; os modelos de árvore usam quase só o tempo, que é exatamente a variável que eles não conseguem projetar para frente.
+
+Por isso a **regressão linear é o modelo recomendado** para a projeção de 2030: é a única que projeta tendência, é interpretável e venceu em 3 das 4 séries. Os resíduos da regressão no teste estão em `comparacao_residuos_rl.csv` e na figura `comparacao_4_residuos_RL.png`.
+
+### Figuras (em `docs/figuras/`)
+`comparacao_1_metricas.png` (MAPE da validação e do teste com IC), `comparacao_2_projecoes_2030.png`, `comparacao_3_importancia_variaveis.png` e `comparacao_4_residuos_RL.png`.
+
+### Como gerar
+```bash
+python -m src.experimentacao.gerar_plano_arvores   # árvore (~40 s) e XGBoost (~2 min)
+python -m src.avaliacao.comparacao                 # comparação, tabelas e figuras (~10 s)
+```
 
 ## 6. Projeção para 2030 e comparação com a NDC
 *(etapa 4)*

@@ -78,7 +78,7 @@ def _formato(col):
     return next((f for chave, f in FMT.items() if str(col).startswith(chave) or chave in str(col)), "General")
 
 
-def _aba(wb, titulo, df, grupos=None, destacar=None):
+def aba(wb, titulo, df, grupos=None, destacar=None):
     ws = wb.create_sheet(titulo)
     borda = Border(bottom=Side(style="thin", color="BFBFBF"))
     if grupos:
@@ -113,27 +113,31 @@ def _aba(wb, titulo, df, grupos=None, destacar=None):
     return ws
 
 
-def salvar_planilha(caminho, p1, p2, p3, rob1, rob3, comp):
-    wb = Workbook()
-    ws = wb.active
+def legenda(ws, titulo, linhas):
+    """Aba de legenda: título e pares (termo, explicação)."""
     ws.title = "Legenda"
-    ws["A1"] = "Plano de experimentação — Regressão linear (Grupo D)"
+    ws["A1"] = titulo
     ws["A1"].font = Font(bold=True, size=13)
-    for i, (a, b) in enumerate(LEGENDA, 3):
+    for i, (a, b) in enumerate(linhas, 3):
         ws.cell(i, 1, a).font = Font(bold=True)
         ws.cell(i, 2, b).alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width, ws.column_dimensions["B"].width = 30, 110
 
-    _aba(wb, "RL cópia 1 - tempo e mês", p1, GRUPOS_C1, p1["Escolhido_CV"])
-    _aba(wb, "RL cópia 2 - SelectKBest", p2, GRUPOS_SEL, p2["Escolhido_CV"])
-    _aba(wb, "RL cópia 3 - RFE", p3, GRUPOS_SEL, p3["Escolhido_CV"])
-    _aba(wb, "Comparação das cópias", comp)
+
+def salvar_planilha(caminho, p1, p2, p3, rob1, rob3, comp):
+    wb = Workbook()
+    legenda(wb.active, "Plano de experimentação — Regressão linear (Grupo D)", LEGENDA)
+
+    aba(wb, "RL cópia 1 - tempo e mês", p1, GRUPOS_C1, p1["Escolhido_CV"])
+    aba(wb, "RL cópia 2 - SelectKBest", p2, GRUPOS_SEL, p2["Escolhido_CV"])
+    aba(wb, "RL cópia 3 - RFE", p3, GRUPOS_SEL, p3["Escolhido_CV"])
+    aba(wb, "Comparação das cópias", comp)
     r1 = rob1.rename(columns={a: f"Treino até {a}" for a in rob1.columns if isinstance(a, int)})
     r1 = r1.merge(p1[["ID", "Cenário", "Janela (anos)", "Interação"]], on="ID")
-    _aba(wb, "Robustez (6 cortes)", r1[["ID", "Série", "Cenário", "Janela (anos)", "Interação"] +
+    aba(wb, "Robustez (6 cortes)", r1[["ID", "Série", "Cenário", "Janela (anos)", "Interação"] +
                                       [c for c in r1.columns if str(c).startswith("Treino")] + ["Média"]],
          destacar=r1["ID"].isin(p1.loc[p1["Escolhido_CV"], "ID"]))
     r3 = rob3.rename(columns={a: f"Treino até {a}" for a in rob3.columns if isinstance(a, int)})
-    _aba(wb, "Robustez RFE", r3, destacar=r3["Tipo"] == "Vencedor CV")
+    aba(wb, "Robustez RFE", r3, destacar=r3["Tipo"] == "Vencedor CV")
     caminho.parent.mkdir(parents=True, exist_ok=True)
     wb.save(caminho)
