@@ -14,8 +14,14 @@ Projeto de Ciência de Dados do **Grupo D (AtmosLab)**. Prevê as emissões bras
 │   └── processados/     bases tratadas em parquet
 ├── src/
 │   ├── config.py        caminhos, períodos, GWP e parâmetros fixos
-│   └── dados/           tratamento e carga das séries
-├── resultados/          tabelas e planilhas geradas pelo código
+│   ├── dados/           tratamento e carga das séries
+│   ├── variaveis.py     variáveis explicativas (tempo, mês, interação, origem)
+│   ├── modelos/         regressão linear (cenários, SelectKBest, RFE)
+│   ├── avaliacao/       métricas, validação cruzada, teste e robustez
+│   └── experimentacao/  exploração inicial e plano de experimentação
+├── resultados/
+│   ├── plano_experimentacao/   planilhas do plano (Excel)
+│   └── tabelas/                tabelas em CSV
 └── docs/                dicionário de dados, metodologia e figuras
 ```
 
@@ -25,7 +31,9 @@ Requer Python 3.10 ou mais recente.
 
 ```bash
 pip install -r requirements.txt
-python -m src.dados.tratamento      # recria as bases em dados/processados/ (cerca de 2 minutos)
+python -m src.dados.tratamento                       # recria as bases em dados/processados/ (cerca de 2 min)
+python -m src.experimentacao.especificacoes_iniciais  # 32 especificações iniciais da regressão (cerca de 10 s)
+python -m src.experimentacao.gerar_plano              # plano da regressão linear, 124 experimentos (cerca de 1 min)
 ```
 
 Os comandos são executados a partir da raiz do repositório.

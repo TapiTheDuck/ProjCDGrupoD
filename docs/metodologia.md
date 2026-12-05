@@ -29,7 +29,70 @@ Os gases fluorados e o uso da terra (LULUCF) não foram incluídos. O CO₂ de b
 A base é agregada por mês em quatro séries: CO₂ fóssil, CO₂ de biomassa, CH₄ e N₂O (todas em kt CO₂e/mês), formando uma tabela de 660 meses × 4 séries. Não foi criada uma série de total de gases: cada gás tem comportamento próprio e é modelado separadamente. Para a vigilância setorial, a base também é agregada por categoria IPCC no escopo da NDC (660 × 35).
 
 ## 3. Regressão linear
-*(etapa 2)*
+
+Código: `src/variaveis.py`, `src/modelos/regressao_linear.py`, `src/avaliacao/` e `src/experimentacao/`.
+
+### Forma do modelo
+Cada uma das quatro séries recebe um modelo próprio:
+
+> Emissão(mês) = β₀ + β₁·t + γ₂·[fev] + … + γ₁₂·[dez] (+ δ·t×mês)
+
+- **t**: tempo em décadas desde janeiro de 1970 (jan/1970 = 0, jan/1980 = 1). Usar décadas, e não meses, deixa o coeficiente β₁ legível: é quanto a emissão mensal muda a cada dez anos.
+- **Dummies de mês**: 11 variáveis 0/1, de fevereiro a dezembro. Janeiro é a referência e fica no intercepto β₀.
+- **Interação t×mês** (opcional): deixa o formato da sazonalidade mudar ao longo do tempo.
+
+### Exploração inicial: 32 especificações (`especificacoes_iniciais.py`)
+Antes do plano de experimentação, o grupo testou 32 variações: escala (nível ou log), tendência (reta ou parábola), sazonalidade (dummies ou Fourier com K = 2, 3, 4) e interação. A avaliação usou validação expansiva: treinos terminando em 1988, 1992, …, 2012, com previsão dos 72 meses seguintes, usando só dados até 2018. As diferenças entre as melhores especificações foram pequenas (décimos de ponto de MAPE), e o modelo em nível, com reta e dummies de mês, ficou entre os primeiros em CH₄ e N₂O. Por ser o mais simples de interpretar, ele virou a base. A interação melhorou a validação em cerca de 9% no CO₂ de biomassa e menos de 2% nas demais séries, e por isso passou a ser um hiperparâmetro do plano. As tabelas ficam em `resultados/tabelas/rl_especificacoes_iniciais.csv` e `rl_ganho_interacao.csv`.
+
+### Cenários de tendência (cópia 1 do plano)
+A dúvida principal era qual trecho do passado representa melhor o futuro. Por isso os hiperparâmetros são:
+
+| Hiperparâmetro | Valores |
+|---|---|
+| Grau da tendência | 0 (sem tendência) ou 1 (reta) |
+| Janela de ajuste | 5, 10, 15 anos ou a série toda |
+| Interação t×mês | sim ou não (só com grau 1) |
+
+As combinações formam três cenários: **A**, tendência de longo prazo (reta com a série toda); **B**, tendência recente (reta com os últimos 5, 10 ou 15 anos); **C**, estabilização (sem tendência, média por mês dos últimos 5, 10 ou 15 anos). São 11 combinações por série, ou 44 experimentos.
+
+### Cópias 2 e 3: origem da emissão e seleção de variáveis
+Para testar se mais informação melhoraria o modelo, a série foi desagregada em **origens** (código IPCC + fóssil/bio), com uma linha por mês × origem. As variáveis candidatas passam a ser t, os 11 meses, uma indicadora para cada origem e t×origem (uma tendência própria para cada origem). O modelo prevê cada origem e as previsões são somadas para obter o total do mês.
+
+Como o número de candidatas cresce muito (até 54 no CO₂ fóssil), entram dois métodos de seleção, sempre dentro de um `Pipeline` para que o seletor seja ajustado só no treino de cada fold:
+- **Cópia 2 — SelectKBest** (`f_regression`): mantém as k variáveis com maior correlação individual com a emissão.
+- **Cópia 3 — RFE**: padroniza as variáveis (`StandardScaler`, para que os coeficientes sejam comparáveis), ajusta a regressão e elimina 20% das variáveis de menor peso por rodada, até restarem k.
+
+Hiperparâmetros: k = 5, 10, 20, 40 ou todas; janela de 10 anos ou série toda. São 10 combinações por série, 40 experimentos em cada cópia.
+
+### Validação cruzada, teste e projeção
+- **Validação cruzada** (`TimeSeriesSplit`, 3 folds de 72 meses, só dentro de 1970–2018): os folds validam 2001–2006, 2007–2012 e 2013–2018. O treino sempre vem antes da validação, sem embaralhar, para não usar o futuro para prever o passado. O critério é o **MAPE_CV** (média do MAPE dos três folds), e o experimento com menor MAPE_CV de cada série é o **escolhido**.
+- **Teste**: ajuste até 2018 e avaliação uma única vez em 2019–2024. O teste tem 72 meses, o mesmo horizonte da projeção 2025–2030.
+- **Projeção**: o modelo escolhido é reajustado com 1970–2024 e prevê 2025–2030.
+- **Robustez**: o mesmo experimento é avaliado com o treino terminando em 2008, 2010, …, 2018 (6 cortes, sempre prevendo 72 meses). O corte de 2018 coincide com o teste. *Vitórias* conta em quantos cortes o experimento teve o menor erro da série.
+
+As funções de validação recebem uma função `prever(idx_treino, idx_alvo)`, então servem para qualquer modelo (são as mesmas usadas na árvore e no XGBoost).
+
+### Métricas (`src/avaliacao/metricas.py`)
+MAE e RMSE ficam na unidade da série (kt/mês) e servem para comparar modelos da mesma série. O **MAPE** (erro percentual médio) é a métrica principal, porque permite comparar séries de tamanhos muito diferentes. O R² do teste é registrado, mas é pouco informativo: em 72 meses sem tendência forte, a variância da série é pequena e o R² pode ficar negativo mesmo com MAPE baixo.
+
+### Resultado
+| Série | Escolhido (cópia 1) | Configuração | MAPE_CV | MAPE teste | 2030 (Mt) |
+|---|---|---|---|---|---|
+| CO₂ fóssil | RL-10 | B, 15 anos, com interação | 6,00% | 19,67% | 482,4 |
+| CO₂ de biomassa | RL-15 | B, 5 anos, com interação | 8,17% | 8,59% | 1.206,3 |
+| CH₄ (CO₂e) | RL-24 | A, série toda, com interação | 2,44% | 2,43% | 679,9 |
+| N₂O (CO₂e) | RL-39 | B, 10 anos, sem interação | 2,08% | 4,34% | 188,9 |
+
+As variáveis de origem **não melhoraram o MAPE_CV em nenhuma série**. Nas duas cópias com seleção, o escolhido foi quase sempre k = todas, e nesse caso a soma das previsões por origem reproduz o modelo da cópia 1 com a mesma janela e sem interação (mesmo MAPE e mesma projeção). Por isso a **cópia 1 é o modelo final**.
+
+O CO₂ fóssil tem o maior erro no teste: a reta dos últimos 15 anos (2004–2018) carrega a forte alta de 2004–2014 e prevê emissões subindo até cerca de 600 Mt em 2024, enquanto as reais caíram depois de 2014 e ficaram perto de 450–500 Mt. A robustez mostra o mesmo: os erros do fóssil variam muito de um corte para outro, o que indica uma série com mudanças de regime, difícil de prever com tendência linear.
+
+### Como gerar
+```bash
+python -m src.experimentacao.especificacoes_iniciais   # 32 especificações (cerca de 10 s)
+python -m src.experimentacao.gerar_plano               # 124 experimentos (cerca de 1 min)
+```
+Saídas: `resultados/plano_experimentacao/Plano_Experimentacao_Regressao_Linear.xlsx` (com legenda) e as tabelas `plano_rl_*.csv` e `rl_*.csv` em `resultados/tabelas/`.
 
 ## 4. Árvore de regressão e XGBoost
 *(etapa 3)*
