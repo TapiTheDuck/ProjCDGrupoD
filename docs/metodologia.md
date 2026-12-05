@@ -199,3 +199,68 @@ python -m src.vigilancia.setores
 python -m src.vigilancia.retrospectivo
 ```
 Figuras em `docs/figuras/`: `series_mensais_1970_2024.png`, `projecao_mensal_2030.png`, `projecao_anual.png`, `vigilancia_0_pizza_grupos.png` a `vigilancia_4_teste_retrospectivo.png`.
+
+## 8. Decisões e evolução do projeto
+
+Registro das principais escolhas feitas ao longo do projeto: o que foi decidido, quais alternativas foram consideradas e por quê. Os itens marcados com *(justificativa técnica)* não foram discutidos explicitamente pelo grupo na época; o texto registra o motivo técnico mais provável.
+
+### 8.1 Escopo: de só CO₂ para quatro gases
+- **Decisão:** a primeira versão modelava só o CO₂ (fóssil e de biomassa). Depois foram incluídos CH₄ e N₂O, convertidos em CO₂ equivalente.
+- **Motivo:** a meta da NDC é expressa em CO₂ equivalente e cobre vários gases. Só com CO₂ a comparação com a meta ficaria muito incompleta. A base só de CO₂ foi mantida em `dados/processados/` como registro.
+- **Fora do escopo:** gases fluorados (pequenos e com série só a partir de 1990) e uso da terra (o EDGAR mensal não traz LULUCF).
+
+### 8.2 Uma série por gás, sem série total
+- **Decisão:** modelar CO₂ fóssil, CO₂ de biomassa, CH₄ e N₂O separadamente.
+- **Motivo:** cada gás tem tendência e sazonalidade próprias (a biomassa varia com as safras, o CH₄ acompanha o rebanho). Uma série total misturaria esses comportamentos. Os totais são obtidos somando as projeções de cada gás.
+
+### 8.3 Corte em 2018 e horizonte de 72 meses
+- **Decisão:** treino até 2018, teste em 2019–2024 e folds de validação de 72 meses.
+- **Motivo:** a projeção vai de 2025 a 2030, ou seja, 72 meses à frente. Testar e validar no mesmo horizonte mede o erro que o modelo teria na situação real de uso. O período de teste é reservado e usado uma única vez.
+
+### 8.4 Forma do modelo: nível, reta e dummies de mês
+- **Decisão:** entre as 32 especificações iniciais (log ou nível, reta ou parábola, dummies ou Fourier, com ou sem interação), ficou o modelo em nível com reta e dummies de mês.
+- **Motivo:** as diferenças de MAPE entre as melhores especificações eram de décimos de ponto. O modelo escolhido é o mais simples de interpretar (cada coeficiente tem leitura direta em kt/mês) e a parábola, embora às vezes ajuste bem o passado, cria curvas exageradas ao projetar 6 anos à frente.
+
+### 8.5 Janelas de ajuste de 5, 10 e 15 anos
+- **Decisão:** testar janelas de 5, 10 e 15 anos (cenários B e C), além da série toda (cenário A).
+- **Motivo:** as primeiras versões ajustavam a tendência só com os últimos 5 anos, e um dos próximos passos definidos pelo grupo era aumentar o período de treino. As janelas de 10 e 15 anos e a série toda permitem verificar se mais anos de histórico melhoram a previsão ou se o passado distante já não representa o comportamento atual.
+
+### 8.6 Critério de escolha: validação cruzada, e não o teste
+- **Decisão:** no início, a configuração era fixada pelo grupo (cenário B com 10 anos e interação decidida série a série). Depois, a escolha de todos os hiperparâmetros (cenário, janela, interação, seleção de variáveis) passou a ser feita pelo menor MAPE na validação cruzada.
+- **Motivo:** o uso da validação cruzada foi um requisito da professora. Além disso, escolher o modelo olhando o teste faria o erro de teste parecer menor do que é. Com a escolha pela validação, o teste de 2019–2024 continua sendo uma avaliação honesta.
+- **Consequência:** no CO₂ fóssil, o escolhido pela validação (RL-10) não é o de menor erro no teste. O grupo manteve a escolha pela validação, por coerência com o critério.
+
+### 8.7 Troca da validação expansiva pelo `TimeSeriesSplit`
+- **Decisão:** as 32 especificações iniciais foram avaliadas com validação expansiva (7 origens, de 1988 a 2012). O plano de experimentação passou a usar `TimeSeriesSplit` com 3 folds de 72 meses. *(justificativa técnica)*
+- **Motivo:** o `TimeSeriesSplit` é a ferramenta padrão do scikit-learn, gera folds de validação que não se sobrepõem e foi aplicado da mesma forma na regressão, na árvore e no XGBoost, o que torna a comparação entre algoritmos justa. A validação expansiva ficou como etapa exploratória.
+
+### 8.8 Variáveis de origem e seleção de variáveis
+- **Decisão:** testar a origem da emissão (código IPCC + fóssil/bio) como variável, com SelectKBest e RFE, e descartar essa versão.
+- **Motivo:** a seleção de variáveis era parte do plano de experimentação. Como nenhuma das duas cópias melhorou a validação e, com todas as variáveis, o modelo por origem reproduz o modelo simples, o grupo ficou com o modelo mais simples.
+
+### 8.9 Grades da árvore e do XGBoost *(justificativa técnica)*
+- **Candidatas e seleção:** as mesmas variáveis da regressão (t + 11 meses) e os mesmos métodos de seleção, para que a diferença de desempenho venha do algoritmo e não das variáveis. Como há só 12 candidatas, k = 6 e 9 correspondem a manter metade e três quartos delas.
+- **Árvore:** `max_depth` de 3 a 10 vai de uma árvore muito simples (até 8 folhas) a uma bem detalhada; `min_samples_split`, `min_samples_leaf` e `ccp_alpha` controlam o sobreajuste. Com cerca de 590 meses de treino, profundidades maiores que 10 decorariam a série.
+- **XGBoost:** 100 a 300 árvores com taxa de aprendizado de 0,05 ou 0,1 são combinações usuais para séries curtas; profundidade 3 ou 5 mantém cada árvore simples. `subsample` e `colsample_bytree` de 0,8 e `reg_lambda` = 1 são valores padrão que reduzem o sobreajuste e ficaram fixos para limitar o tamanho da grade.
+- **Tamanho:** a grade foi limitada para que o plano inteiro rode em poucos minutos.
+
+### 8.10 Recomendação da regressão linear
+- **Decisão:** usar a regressão linear para a projeção final, mesmo com a árvore e o XGBoost errando menos no teste do CO₂ fóssil.
+- **Motivo:** a regressão venceu na validação em todas as séries e no teste em 3 das 4. As árvores não conseguem projetar tendência (repetem o último patamar), o que inviabiliza seu uso para 2030 em séries que estão crescendo.
+
+### 8.11 Testes estatísticos: Wilcoxon no código, HAC na apresentação
+- **Decisão:** o repositório usa o teste de Wilcoxon pareado com correção de Holm. Na apresentação, a comparação foi feita com testes sobre o diferencial de erro com erro-padrão HAC (Newey-West), calculados em planilha.
+- **Motivo:** o Wilcoxon é simples e não supõe normalidade, mas trata os 72 meses como independentes. O teste com HAC corrige a autocorrelação entre meses vizinhos e é mais adequado para séries temporais. A inclusão do HAC no código está pendente (`src/avaliacao/estatistica.py`).
+
+### 8.12 Faixa entre cenários na projeção
+- **Decisão:** apresentar, além do central, a faixa entre os cenários A, B e C.
+- **Motivo:** a validação escolhe um cenário, mas não elimina a incerteza sobre qual tendência vai continuar. A faixa mostra quanto a projeção de 2030 muda com essa escolha.
+
+### 8.13 Vigilância setorial
+- **Modelo único para todos os setores:** cenário B (tendência recente), janela de 10 anos e sem interação. O cenário B foi o escolhido pela validação cruzada em 3 das 4 séries. A janela de 10 anos é a intermediária entre as testadas, e a sensibilidade com 5 e 15 anos é mostrada junto. Sem interação, o modelo é aditivo: a soma das projeções dos setores é igual à projeção das séries agregadas, o que permite dizer quanto cada setor contribui para o aumento total. Como os 35 setores não passaram cada um por uma validação própria, o grupo preferiu um modelo único e simples a escolher uma configuração por setor.
+- **Limiar de alerta (2 × o crescimento do conjunto, ≈ 7,6%):** um critério relativo, que se ajusta sozinho quando o modelo é atualizado com novos dados. Setores que crescem pelo menos o dobro do conjunto estão claramente acima do comportamento geral.
+- **Mínimo de 1 Mt:** evita alertas para setores muito pequenos, em que pequenas variações absolutas viram grandes variações percentuais.
+- **Teste retrospectivo:** valida a vigilância com o mesmo procedimento (ajuste até 2018) usado no teste dos modelos.
+
+### 8.14 Reprodutibilidade
+Todo o código usa semente fixa (`random_state = 42`), as divisões de treino e teste ficam em `src/config.py` e `python executar_tudo.py` refaz todos os resultados a partir das bases tratadas.
