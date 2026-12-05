@@ -28,6 +28,9 @@ Os gases fluorados e o uso da terra (LULUCF) não foram incluídos. O CO₂ de b
 ## 2. Séries usadas nos modelos (`src/dados/carregar.py`)
 A base é agregada por mês em quatro séries: CO₂ fóssil, CO₂ de biomassa, CH₄ e N₂O (todas em kt CO₂e/mês), formando uma tabela de 660 meses × 4 séries. Não foi criada uma série de total de gases: cada gás tem comportamento próprio e é modelado separadamente. Para a vigilância setorial, a base também é agregada por categoria IPCC no escopo da NDC (660 × 35).
 
+## 2b. Análise exploratória (`src/analise_exploratoria.py`)
+Estatísticas descritivas das 4 séries, histogramas com densidade (cortada em zero), evolução anual, perfil sazonal em 1970–1979 e 2015–2024, correlação entre as séries (níveis e variações anuais) e participação por gás e por setor do CO₂ de biomassa em 2024. Principais achados: as séries são muito correlacionadas nos níveis (0,90 a 0,99) por causa da tendência comum, mas pouco correlacionadas nas variações anuais (−0,12 a 0,58), o que justifica um modelo por série com o tempo como variável principal; a sazonalidade da biomassa mudou de um pico em junho–julho para picos em abril e outubro, o que justifica testar a interação t×mês; quase metade do CO₂ de biomassa vem da combustão na indústria (bagaço, lenha, carvão vegetal). Figuras `eda_*.png`.
+
 ## 3. Regressão linear
 
 Código: `src/variaveis.py`, `src/modelos/regressao_linear.py`, `src/avaliacao/` e `src/experimentacao/`.
@@ -71,6 +74,9 @@ Hiperparâmetros: k = 5, 10, 20, 40 ou todas; janela de 10 anos ou série toda. 
 - **Robustez**: o mesmo experimento é avaliado com o treino terminando em 2008, 2010, …, 2018 (6 cortes, sempre prevendo 72 meses). O corte de 2018 coincide com o teste. *Vitórias* conta em quantos cortes o experimento teve o menor erro da série.
 
 As funções de validação recebem uma função `prever(idx_treino, idx_alvo)`, então servem para qualquer modelo (são as mesmas usadas na árvore e no XGBoost).
+
+### Sensibilidade ao número de folds (`src/avaliacao/variacao_folds.py`)
+Os 44 experimentos da cópia 1 e os 12 modelos escolhidos (3 algoritmos × 4 séries) foram reavaliados com 3, 5 e 7 folds de 72 meses (7 é o máximo que cabe em 1970–2018 deixando 7 anos no primeiro treino). A regressão linear tem o menor MAPE_CV nas quatro séries com qualquer número de folds, e o escolhido da regressão só muda na biomassa (RL-15 → RL-14, mesma janela de 5 anos, sem interação).
 
 ### Métricas (`src/avaliacao/metricas.py`)
 MAE e RMSE ficam na unidade da série (kt/mês) e servem para comparar modelos da mesma série. O **MAPE** (erro percentual médio) é a métrica principal, porque permite comparar séries de tamanhos muito diferentes. O R² do teste é registrado, mas é pouco informativo: em 72 meses sem tendência forte, a variância da série é pequena e o R² pode ficar negativo mesmo com MAPE baixo.

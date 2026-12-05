@@ -10,7 +10,8 @@ import argparse
 import time
 
 from src import config
-from src.avaliacao import comparacao
+from src import analise_exploratoria
+from src.avaliacao import comparacao, variacao_folds
 from src.dados import tratamento
 from src.experimentacao import especificacoes_iniciais, gerar_plano, gerar_plano_arvores
 from src.projecao import ndc, projecao_2030
@@ -32,11 +33,13 @@ def main():
 
     if a.tratamento or not config.BASE_GHG.exists():
         etapa("1. Tratamento dos dados", tratamento.gerar_bases)
+    etapa("2. Análise exploratória", analise_exploratoria.main)
     if not a.rapido:
-        etapa("2. Regressão linear: especificações iniciais", especificacoes_iniciais.main)
+        etapa("2b. Regressão linear: especificações iniciais", especificacoes_iniciais.main)
         etapa("3. Regressão linear: plano de experimentação", gerar_plano.main)
         etapa("4. Árvore de regressão e XGBoost: plano de experimentação", gerar_plano_arvores.main)
     etapa("5. Comparação entre algoritmos", comparacao.main)
+    etapa("5b. Sensibilidade ao número de folds", variacao_folds.main)
     etapa("6. Projeção 2030", projecao_2030.main)
     etapa("7. Comparação com a NDC", ndc.main)
     etapa("8. Vigilância setorial", setores.main)

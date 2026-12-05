@@ -25,6 +25,7 @@ Detalhes em [docs/resultados.md](docs/resultados.md).
 ├── src/
 │   ├── config.py        caminhos, períodos, GWP e parâmetros fixos
 │   ├── dados/           tratamento e carga das séries
+│   ├── analise_exploratoria.py  análise exploratória das séries
 │   ├── variaveis.py     variáveis explicativas (tempo, mês, interação, origem)
 │   ├── modelos/         regressão linear, árvore de regressão e XGBoost
 │   ├── avaliacao/       métricas, validação cruzada, comparação e estatística
@@ -58,10 +59,12 @@ Ou etapa por etapa:
 | Comando | O que faz | Tempo |
 |---|---|---|
 | `python -m src.dados.tratamento` | recria as bases em `dados/processados/` | ~2 min |
+| `python -m src.analise_exploratoria` | estatísticas, distribuições, sazonalidade e correlação | ~10 s |
 | `python -m src.experimentacao.especificacoes_iniciais` | 32 especificações iniciais da regressão | ~10 s |
 | `python -m src.experimentacao.gerar_plano` | plano da regressão linear (124 experimentos) | ~1 min |
 | `python -m src.experimentacao.gerar_plano_arvores` | plano da árvore e do XGBoost (880 experimentos) | ~2 min |
 | `python -m src.avaliacao.comparacao` | comparação entre algoritmos | ~10 s |
+| `python -m src.avaliacao.variacao_folds` | sensibilidade ao número de folds (3, 5, 7) | ~15 s |
 | `python -m src.projecao.projecao_2030` | projeção 2025–2030 por cenário | ~5 s |
 | `python -m src.projecao.ndc` | tabela de comparação com a NDC | ~5 s |
 | `python -m src.vigilancia.setores` | vigilância dos 35 setores | ~5 s |

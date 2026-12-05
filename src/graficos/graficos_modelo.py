@@ -59,3 +59,20 @@ def projecao_anual(series, tabelas, central):
         estilo(ax, f"{config.TITULOS[n]}: total anual, real e projeção")
     fig.tight_layout()
     return salvar(fig, "projecao_anual")
+
+
+def teste_cenarios(series, previsoes, central):
+    """Teste 2019–2024: real × cada cenário (ajuste até 2018, melhor configuração de cada cenário)."""
+    fig, axes = plt.subplots(2, 2, figsize=(14, 8.5))
+    for ax, n in zip(axes.flat, config.SERIES):
+        p = previsoes[n]
+        ax.plot(p.index, series.loc[p.index, n], color=COR_TEXTO, lw=2.2, label="Real")
+        for rot in p.columns:
+            c = rot == central[n]
+            ax.plot(p.index, p[rot], color=COR_CENARIO[rot], lw=2 if c else 1.1, alpha=1 if c else 0.75,
+                    label=rot + (" (central)" if c else ""))
+        ax.set_ylabel(unidade(n), color=COR_TEXTO2)
+        ax.legend(frameon=False, fontsize=7.5, loc="upper left", ncol=2)
+        estilo(ax, f"{config.TITULOS[n]}: teste 2019–2024")
+    fig.tight_layout()
+    return salvar(fig, "projecao_teste_cenarios_2019_2024")

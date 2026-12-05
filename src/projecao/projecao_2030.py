@@ -45,6 +45,17 @@ def totais_anuais(series, mensal):
     return tab
 
 
+def prever_teste(series, config_):
+    """Previsão de 2019–2024 de cada cenário, com ajuste até 2018."""
+    out = {}
+    for n in config.SERIES:
+        y = series[n]
+        tr, te = y.index[y.index.year <= config.CORTE], y.index[y.index.year > config.CORTE]
+        out[n] = pd.DataFrame({rot: ajustar_prever(y, tr, te, spec_da_linha(r))[0]
+                               for rot, r in config_[n].items()})[ORDEM]
+    return out
+
+
 def resumo_2030(plano, tabelas, config_, central):
     linhas = []
     for n in config.SERIES:
@@ -95,7 +106,8 @@ def main():
 
     figs = [graf.series_historicas(r["series"]),
             graf.projecao_mensal(r["series"], r["mensal"], r["central"], r["config"]),
-            graf.projecao_anual(r["series"], r["tabelas"], r["central"])]
+            graf.projecao_anual(r["series"], r["tabelas"], r["central"]),
+            graf.teste_cenarios(r["series"], prever_teste(r["series"], r["config"]), r["central"])]
     print(resumo[["Série", "Experimento central", "Cenário central", "2024 real (Mt)", "2030 central (Mt)",
                   "Var. vs 2024 (%)", "Faixa cenários mín. (Mt)", "Faixa cenários máx. (Mt)"]].round(1).to_string(index=False))
     print("\nFiguras:", ", ".join(f.name for f in figs))
