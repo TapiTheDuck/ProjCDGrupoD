@@ -1,0 +1,129 @@
+Série,log,grau,saz,K,inter,Especificação,MAE,RMSE,MAPE (%),Posição
+fossil,True,1,dummies,0,False,log | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,2398.8359617011283,3097.012325624654,8.07424893387078,1
+fossil,True,1,fourier,4,False,log | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,2403.02764617529,3098.340811601568,8.083995090969982,2
+fossil,True,1,fourier,3,False,log | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,2421.8954189722017,3111.730331622589,8.145113111457611,3
+fossil,True,1,fourier,2,False,log | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,2438.714172647598,3136.4791775971257,8.200126780860671,4
+fossil,True,1,fourier,4,True,log | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,2557.0608582412697,3303.4146317088334,8.49358528579449,5
+fossil,True,1,dummies,0,True,log | tendência grau 1 | dummies de mês | com interação t×sazonalidade,2558.475426294953,3313.2581165285687,8.501013620006926,6
+fossil,True,1,fourier,3,True,log | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,2568.1710933001445,3311.365045937139,8.52304155742291,7
+fossil,True,1,fourier,2,True,log | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,2579.2804409315486,3320.8209080051993,8.567961476410197,8
+fossil,False,1,fourier,4,True,nível | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,2894.236638492104,3771.876364772863,8.75457906411501,9
+fossil,False,1,dummies,0,True,nível | tendência grau 1 | dummies de mês | com interação t×sazonalidade,2903.214930893886,3773.703993167596,8.786915630616043,10
+fossil,False,1,fourier,4,False,nível | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,2911.6825485822187,3803.8516533567763,8.793167999176278,11
+fossil,False,1,fourier,3,True,nível | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,2907.58997255353,3782.5597254649547,8.794849149690789,12
+fossil,False,1,dummies,0,False,nível | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,2913.821141922693,3802.4741409202484,8.800885114535365,13
+fossil,False,1,fourier,3,False,nível | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,2916.6733297875476,3813.528113846734,8.807484091364255,14
+fossil,False,1,fourier,2,False,nível | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,2923.682491743599,3832.802400566658,8.825099638673604,15
+fossil,False,1,fourier,2,True,nível | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,2931.5729127905515,3805.3555965943174,8.868597714831045,16
+fossil,False,2,dummies,0,False,nível | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,3149.915613733678,3836.475795372762,10.498512583522912,17
+fossil,False,2,fourier,4,False,nível | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,3152.734728040153,3837.927922668982,10.507381102295245,18
+fossil,False,2,fourier,3,False,nível | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,3157.832530907346,3847.5238162443097,10.52060798929737,19
+fossil,False,2,fourier,2,False,nível | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,3164.653275365541,3866.826869381386,10.535033685448493,20
+fossil,False,2,dummies,0,True,nível | tendência grau 2 | dummies de mês | com interação t×sazonalidade,3133.2052150583004,3840.729210309935,10.65114468755677,21
+fossil,False,2,fourier,3,True,nível | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,3140.0123712456348,3848.573153403767,10.666193577086526,22
+fossil,False,2,fourier,4,True,nível | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,3138.3693404062647,3838.0023286608857,10.66681974122362,23
+fossil,False,2,fourier,2,True,nível | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,3152.4761741800367,3871.0071381465327,10.70060692826771,24
+fossil,True,2,dummies,0,False,log | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,3872.5201276225657,4819.718115159928,13.375895685709823,25
+fossil,True,2,fourier,4,False,log | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,3878.5248597479826,4821.118514036669,13.39301625842381,26
+fossil,True,2,fourier,3,False,log | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,3886.8811356933243,4830.658769152088,13.41606590984446,27
+fossil,True,2,fourier,2,False,log | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,3894.506616662071,4847.31219789294,13.434827137104936,28
+fossil,True,2,dummies,0,True,log | tendência grau 2 | dummies de mês | com interação t×sazonalidade,3982.533394558025,4857.591915880378,13.88119143960166,29
+fossil,True,2,fourier,4,True,log | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,3987.1978691074423,4852.989014609366,13.893550740435124,30
+fossil,True,2,fourier,3,True,log | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,3995.679157140338,4857.31843108476,13.915826323214828,31
+fossil,True,2,fourier,2,True,log | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,3997.1659194339254,4870.34547556656,13.91907386531869,32
+bio,True,1,fourier,4,True,log | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,5907.3065926439,7785.949931239474,11.794277830225687,1
+bio,True,1,dummies,0,True,log | tendência grau 1 | dummies de mês | com interação t×sazonalidade,5916.028913468135,7787.384041170519,11.82702745665246,2
+bio,True,1,fourier,2,True,log | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,5950.831570013816,7871.391926322721,11.894609503512015,3
+bio,True,1,fourier,3,True,log | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,5956.319371184921,7877.305622748732,11.898665101255407,4
+bio,False,2,fourier,4,True,nível | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,5526.71448480205,6997.1508604726405,11.94380749117376,5
+bio,False,2,dummies,0,True,nível | tendência grau 2 | dummies de mês | com interação t×sazonalidade,5529.717211138084,7003.643022038317,11.957294454036571,6
+bio,False,2,fourier,2,True,nível | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,5625.151013408399,7133.611855381899,12.131453809305563,7
+bio,False,2,fourier,3,True,nível | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,5633.338470510463,7139.125221518722,12.17639733347205,8
+bio,False,2,dummies,0,False,nível | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,6473.580481348715,8050.741575591673,13.95539746866843,9
+bio,False,2,fourier,4,False,nível | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,6478.821455397247,8051.112514034516,13.971364263593037,10
+bio,False,1,fourier,4,True,nível | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,7473.847885060202,9606.683818984187,14.027415627967606,11
+bio,False,1,dummies,0,True,nível | tendência grau 1 | dummies de mês | com interação t×sazonalidade,7483.642499080222,9609.795909278315,14.0565124215968,12
+bio,False,2,fourier,2,False,nível | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,6544.905609482125,8155.9933412668015,14.091424072930728,13
+bio,False,2,fourier,3,False,nível | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,6548.249898798916,8149.676996610117,14.102702482385801,14
+bio,False,1,fourier,2,True,nível | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,7528.446156831537,9705.593707517884,14.159403828173788,15
+bio,False,1,fourier,3,True,nível | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,7543.538431461802,9706.397826638284,14.222729332762007,16
+bio,True,2,fourier,4,True,log | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,6751.195872448443,8985.10300317958,14.302444294391718,17
+bio,True,2,dummies,0,True,log | tendência grau 2 | dummies de mês | com interação t×sazonalidade,6751.21686581529,8988.615776882687,14.320487634318368,18
+bio,True,2,fourier,2,True,log | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,6803.073444672459,9038.40540222073,14.429859227404451,19
+bio,True,2,fourier,3,True,log | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,6829.43631126155,9048.343329767715,14.530523694333308,20
+bio,False,1,dummies,0,False,nível | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,8049.68478213904,10402.503190496645,15.475840305887631,21
+bio,False,1,fourier,4,False,nível | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,8055.5477734269,10402.952872018499,15.489838464967637,22
+bio,False,1,fourier,3,False,nível | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,8096.671966702516,10480.375728691042,15.584978709947835,23
+bio,False,1,fourier,2,False,nível | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,8102.25846988356,10485.482793338937,15.599444765629958,24
+bio,True,1,fourier,4,False,log | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,7348.256320549538,9072.675182524787,15.642332043661119,25
+bio,True,1,dummies,0,False,log | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,7349.898331953196,9073.895852070344,15.64856806434381,26
+bio,True,1,fourier,3,False,log | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,7425.310705259865,9173.326170557477,15.798998890428273,27
+bio,True,1,fourier,2,False,log | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,7448.670902379522,9188.583594142896,15.84907308851658,28
+bio,True,2,fourier,4,False,log | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,8213.476808831587,10668.409889980816,17.91491905030981,29
+bio,True,2,dummies,0,False,log | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,8220.056826120735,10669.751698517377,17.925351422424303,30
+bio,True,2,fourier,3,False,log | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,8290.15335834986,10751.67441256868,18.0600242816682,31
+bio,True,2,fourier,2,False,log | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,8323.296558149772,10772.882930055994,18.111170255036043,32
+ch4_co2e,False,1,fourier,4,True,nível | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,1062.869104583235,1344.6920271886065,2.800630436824397,1
+ch4_co2e,False,1,dummies,0,True,nível | tendência grau 1 | dummies de mês | com interação t×sazonalidade,1063.247557326566,1344.8917757800898,2.801904073151068,2
+ch4_co2e,False,1,fourier,3,True,nível | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,1076.1630337674906,1354.7608475195868,2.8364552337938402,3
+ch4_co2e,False,1,fourier,2,True,nível | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,1077.2396359358895,1357.376715007453,2.8397581024400935,4
+ch4_co2e,False,1,fourier,4,False,nível | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,1081.8438247113552,1352.6683782321754,2.8461985347852092,5
+ch4_co2e,False,1,dummies,0,False,nível | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,1082.0316490089224,1352.6993394358376,2.8463480714000973,6
+ch4_co2e,False,1,fourier,3,False,nível | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,1091.2999093847986,1362.86769571019,2.872698417219693,7
+ch4_co2e,False,1,fourier,2,False,nível | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,1093.8493345405982,1366.0612877478945,2.8803838266052018,8
+ch4_co2e,False,2,fourier,4,True,nível | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,1371.9784979533524,1761.163962989061,3.5199135925717764,9
+ch4_co2e,False,2,dummies,0,True,nível | tendência grau 2 | dummies de mês | com interação t×sazonalidade,1372.6943076465673,1761.478227760931,3.522439183015776,10
+ch4_co2e,False,2,fourier,4,False,nível | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,1373.352895215757,1766.1715398817275,3.5237314514276243,11
+ch4_co2e,False,2,dummies,0,False,nível | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,1373.930948347645,1766.1856863440019,3.5258451214027944,12
+ch4_co2e,False,2,fourier,3,True,nível | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,1376.5053065331797,1769.0439871076424,3.5339106926161117,13
+ch4_co2e,False,2,fourier,2,True,nível | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,1378.471026037634,1771.1445471416687,3.5387146719304736,14
+ch4_co2e,False,2,fourier,3,False,nível | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,1381.456768282881,1774.2912790208475,3.546855468987774,15
+ch4_co2e,False,2,fourier,2,False,nível | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,1382.2915476464066,1776.8614758986228,3.5495216958409856,16
+ch4_co2e,True,2,fourier,4,True,log | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,1674.2520304677244,2269.6441357030526,4.319710392177513,17
+ch4_co2e,True,2,dummies,0,True,log | tendência grau 2 | dummies de mês | com interação t×sazonalidade,1674.9858328338314,2270.192686599791,4.321723383010133,18
+ch4_co2e,True,2,fourier,3,True,log | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,1677.446383287203,2272.720843471166,4.327855797221477,19
+ch4_co2e,True,2,fourier,2,True,log | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,1679.3874109681801,2274.2352817679816,4.333514202459445,20
+ch4_co2e,True,2,dummies,0,False,log | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,1693.1441402690978,2281.9329442626745,4.360808899902385,21
+ch4_co2e,True,2,fourier,4,False,log | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,1693.4837077470545,2281.778335092049,4.361279895239552,22
+ch4_co2e,True,2,fourier,2,False,log | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,1696.4530950150113,2286.43399743318,4.367841346499142,23
+ch4_co2e,True,2,fourier,3,False,log | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,1696.2200028149682,2285.7433325544735,4.3695213892842695,24
+ch4_co2e,True,1,fourier,2,True,log | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,3484.2948635664743,4000.7611168372932,8.927345643790972,25
+ch4_co2e,True,1,fourier,3,True,log | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,3485.6927226076155,4000.1526301487083,8.930664688991936,26
+ch4_co2e,True,1,dummies,0,True,log | tendência grau 1 | dummies de mês | com interação t×sazonalidade,3487.490372846103,3998.768414388274,8.935092168232469,27
+ch4_co2e,True,1,fourier,4,True,log | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,3487.7164327998585,3998.863343815442,8.935429127624708,28
+ch4_co2e,True,1,fourier,2,False,log | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,3486.15997203519,4008.0617585305267,8.936077440043018,29
+ch4_co2e,True,1,fourier,3,False,log | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,3486.8584919949926,4008.605257634187,8.937357779366584,30
+ch4_co2e,True,1,fourier,4,False,log | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,3491.1801395621646,4008.8623338437287,8.946692035142298,31
+ch4_co2e,True,1,dummies,0,False,log | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,3491.2912458148626,4009.038684123089,8.946992734561045,32
+n2o_co2e,False,1,dummies,0,True,nível | tendência grau 1 | dummies de mês | com interação t×sazonalidade,327.1354394817747,387.3567422038932,3.5447692051743305,1
+n2o_co2e,False,1,dummies,0,False,nível | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,327.58997992590014,389.44080717122864,3.5457023612543335,2
+n2o_co2e,False,1,fourier,4,True,nível | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,327.35521291992404,387.4800116502634,3.547109282487976,3
+n2o_co2e,False,1,fourier,4,False,nível | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,328.1184118065543,389.67731844290734,3.551255956977137,4
+n2o_co2e,False,1,fourier,3,True,nível | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,327.78714146985317,388.2598009076465,3.551312946819993,5
+n2o_co2e,False,1,fourier,2,True,nível | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,328.42689096307373,388.5409897288723,3.5577015263072482,6
+n2o_co2e,False,1,fourier,3,False,nível | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,328.7996320325535,390.47872918589434,3.5584737931847847,7
+n2o_co2e,False,1,fourier,2,False,nível | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,329.36355036711757,390.875500277407,3.5639283852641785,8
+n2o_co2e,False,2,dummies,0,False,nível | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,411.7303423538216,513.6845589775189,4.569099516834845,9
+n2o_co2e,False,2,fourier,4,False,nível | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,412.07020143743387,513.8992852760927,4.5728127575348605,10
+n2o_co2e,False,2,fourier,3,False,nível | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,412.41265628724744,514.5392734687712,4.576342413832989,11
+n2o_co2e,False,2,fourier,4,True,nível | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,412.1973507487978,514.8539908762363,4.579119678607422,12
+n2o_co2e,False,2,fourier,2,False,nível | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,412.7677596002366,514.8880011333234,4.5801150951591385,13
+n2o_co2e,False,2,dummies,0,True,nível | tendência grau 2 | dummies de mês | com interação t×sazonalidade,412.41458442576896,514.8920999084037,4.581351966303586,14
+n2o_co2e,False,2,fourier,3,True,nível | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,412.5912367635365,515.3806152638052,4.5832859817667915,15
+n2o_co2e,False,2,fourier,2,True,nível | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,412.8792028023716,515.5041805221941,4.5858204219109835,16
+n2o_co2e,True,1,fourier,2,True,log | tendência grau 1 | Fourier K=2 | com interação t×sazonalidade,560.5126505572492,682.3480446273288,5.8952923774324315,17
+n2o_co2e,True,1,fourier,4,True,log | tendência grau 1 | Fourier K=4 | com interação t×sazonalidade,560.5895798339092,682.117450524523,5.89534894757356,18
+n2o_co2e,True,1,dummies,0,True,log | tendência grau 1 | dummies de mês | com interação t×sazonalidade,560.7286442892354,682.2584116189963,5.897638110129545,19
+n2o_co2e,True,1,fourier,2,False,log | tendência grau 1 | Fourier K=2 | sem interação t×sazonalidade,561.2025610629062,684.5490298553116,5.8983974161301695,20
+n2o_co2e,True,1,fourier,3,True,log | tendência grau 1 | Fourier K=3 | com interação t×sazonalidade,560.8401781178543,682.4399885639604,5.898678140076876,21
+n2o_co2e,True,1,dummies,0,False,log | tendência grau 1 | dummies de mês | sem interação t×sazonalidade,561.389678421621,684.177827335113,5.9000743673774325,22
+n2o_co2e,True,1,fourier,4,False,log | tendência grau 1 | Fourier K=4 | sem interação t×sazonalidade,561.4498970483698,684.158296508016,5.900755899700375,23
+n2o_co2e,True,1,fourier,3,False,log | tendência grau 1 | Fourier K=3 | sem interação t×sazonalidade,561.5045297593484,684.5389296985086,5.901464900405775,24
+n2o_co2e,True,2,dummies,0,False,log | tendência grau 2 | dummies de mês | sem interação t×sazonalidade,522.0405578928081,677.7130622001997,5.909471685329396,25
+n2o_co2e,True,2,fourier,4,False,log | tendência grau 2 | Fourier K=4 | sem interação t×sazonalidade,522.2583922750314,677.8930558048065,5.91171592397624,26
+n2o_co2e,True,2,fourier,2,False,log | tendência grau 2 | Fourier K=2 | sem interação t×sazonalidade,523.8151047451606,678.7680826191236,5.926374254898987,27
+n2o_co2e,True,2,fourier,3,False,log | tendência grau 2 | Fourier K=3 | sem interação t×sazonalidade,523.9289765958314,678.4961153922012,5.927280976085433,28
+n2o_co2e,True,2,fourier,4,True,log | tendência grau 2 | Fourier K=4 | com interação t×sazonalidade,523.0685340430597,681.6364396871243,5.930931492032109,29
+n2o_co2e,True,2,dummies,0,True,log | tendência grau 2 | dummies de mês | com interação t×sazonalidade,523.7780955543109,681.9090028811038,5.937712530874877,30
+n2o_co2e,True,2,fourier,3,True,log | tendência grau 2 | Fourier K=3 | com interação t×sazonalidade,524.143162096826,681.7002922933508,5.939927313139254,31
+n2o_co2e,True,2,fourier,2,True,log | tendência grau 2 | Fourier K=2 | com interação t×sazonalidade,524.2859301138251,681.6408680413424,5.941075307378481,32
